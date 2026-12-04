@@ -1,0 +1,68 @@
+# Bumps Formula/wisp-agents.rb and Casks/wisp.rb to the newest wisp-agents on npm's `latest` tag (the stable and
+# alpha releases WispAgents/wisp's release.yml publishes). It runs in this repo with its own GITHUB_TOKEN, so no
+# token or key from another repo is needed. Every 20 minutes, and by hand (Actions → bump → Run workflow).
+name: bump
+
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "wisp-agents version (empty: npm's latest)"
+        required: false
+      dry_run:
+        description: "show the change and test the push, don't push"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Bump to the newest release
+        env:
+          WANT: ${{ inputs.version }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          v="${WANT:-$(npm view wisp-agents dist-tags.latest)}"
+          case "$v" in ''|*[!0-9A-Za-z.-]*) echo "::error::bad version '$v'"; exit 1;; esac
+          if grep -q "wisp-agents-$v.tgz" Formula/wisp-agents.rb && grep -q "^  version \"$v\"" Casks/wisp.rb; then
+            echo "The tap already has $v."; exit 0
+          fi
+          # the release is public once release.yml's publish job ran (npm comes a little before it)
+          sums="https://github.com/WispAgents/wisp/releases/download/v$v/SHA256SUMS.txt"
+          curl -fsSL -o sums.txt "$sums" || { echo "v$v has no public release yet: next run."; exit 0; }
+          arm=$(awk '$2 == "wisp-mac-arm64.zip" { print $1 }' sums.txt)
+          intel=$(awk '$2 == "wisp-mac-x64.zip" { print $1 }' sums.txt)
+          url="https://registry.npmjs.org/wisp-agents/-/wisp-agents-$v.tgz"
+          curl -fsSL -o pkg.tgz "$url"
+          sha=$(sha256sum pkg.tgz | cut -d' ' -f1)
+          for s in "$sha" "$arm" "$intel"; do
+            [ "${#s}" = 64 ] || { echo "::error::a sha256 of $v isn't 64 hex digits (npm '$sha', arm '$arm', intel '$intel')"; exit 1; }
+          done
+          # the formula as the release tagged it (packaging/homebrew/wisp-agents.rb), with this tarball
+          curl -fsSL -o formula.rb "https://raw.githubusercontent.com/WispAgents/wisp/v$v/packaging/homebrew/wisp-agents.rb"
+          sed -e "s#^  url \".*\"#  url \"$url\"#" -e "s#^  sha256 \".*\"#  sha256 \"$sha\"#" formula.rb > Formula/wisp-agents.rb
+          sed -i -e "s#^  version \".*\"#  version \"$v\"#" -e "s#^\(  sha256 arm: *\)\"[^\"]*\"#\1\"$arm\"#" -e "s#^\( *intel: *\)\"[^\"]*\"#\1\"$intel\"#" Casks/wisp.rb
+          if ! { grep -q "$sha" Formula/wisp-agents.rb && grep -q "^  version \"$v\"" Casks/wisp.rb && grep -q "$arm" Casks/wisp.rb && grep -q "$intel" Casks/wisp.rb; }; then
+            echo "::error::the formula or the cask didn't take $v"; exit 1
+          fi
+          rm -f sums.txt pkg.tgz formula.rb
+          git diff --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "wisp-agents $v, wisp $v cask"
+          if [ "$DRY" = true ]; then git show --stat HEAD; git push --dry-run origin HEAD:main; exit 0; fi
+          git push origin HEAD:main
+          echo "::notice::The tap is on $v."
