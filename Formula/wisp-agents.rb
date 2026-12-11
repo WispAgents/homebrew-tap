@@ -8,8 +8,8 @@
 class WispAgents < Formula
   desc "Launch coding agents, skip the transcript, read the presentation"
   homepage "https://trywisp.dev/"
-  url "https://registry.npmjs.org/wisp-agents/-/wisp-agents-1.0.0-alpha.35.tgz"
-  sha256 "2f2861b17a2f8d5625db197b4bfd73a4def88d56460fd1f63ee612bab6bc8cd9"
+  url "https://registry.npmjs.org/wisp-agents/-/wisp-agents-1.0.0-alpha.36.tgz"
+  sha256 "797af5e15ed03a57c4dcaa244dbe298b0280e04473965b333acfcc5ffb1e4fe2"
   license "MIT"
 
   depends_on "node"
