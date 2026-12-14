@@ -5,9 +5,9 @@
 cask "wisp" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.0.0-alpha.42"
-  sha256 arm:   "8a7e26942e4c40fbb34f42d67dfa6b2b70bf602752e84444d4f8aac01a7f1bde",
-         intel: "7ef8a1ec9985e32e9c75f48fc493cded0a58bbf97ffa7b1989da55108b25071d"
+  version "1.0.0-alpha.43"
+  sha256 arm:   "24673d4b5bf54ef0d78da773991409e693e79bdeaa5f67523e4be50678e63a82",
+         intel: "916d0fc7b1b671c7c41c62ea9c09ee25d4f58bc99fef85dda4a287e5bf0df467"
 
   url "https://github.com/WispAgents/wisp/releases/download/v#{version}/wisp-mac-#{arch}.zip",
       verified: "github.com/WispAgents/wisp/"
