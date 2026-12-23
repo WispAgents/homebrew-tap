@@ -5,23 +5,23 @@ class Ingrain < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/WispAgents/ingrain/releases/download/v0.4.0/ingrain-v0.4.0-aarch64-apple-darwin.tar.gz"
-      sha256 "bcebf8b1195c01993476ac95f17f6c7f5fdf45cbcf7fb2c2c2a4f03047fdeeb6"
+      url "https://github.com/WispAgents/ingrain/releases/download/v0.5.0/ingrain-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "5f870a41ee0993fa64028a5425839489d736e6395675b5c465f0b42c28ae7cf1"
     end
     on_intel do
-      url "https://github.com/WispAgents/ingrain/releases/download/v0.4.0/ingrain-v0.4.0-x86_64-apple-darwin.tar.gz"
-      sha256 "78692ef2f0d3f1b484841470a04abb3729376ad51b2d5bc5b2a7934b4bdbafff"
+      url "https://github.com/WispAgents/ingrain/releases/download/v0.5.0/ingrain-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "b40596446fbc1070dd61586957e5fd5ae6073f14ad21ad2051a6fea06de05c80"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/WispAgents/ingrain/releases/download/v0.4.0/ingrain-v0.4.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f4bfa80ad6d74ec9ad16d04d5c0a617944178a274bec781a82e8deee785ee72b"
+      url "https://github.com/WispAgents/ingrain/releases/download/v0.5.0/ingrain-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "1679d213efb1e5b39ecc8a96572f722084bc3fad8b741d3aad9f56e5df154798"
     end
     on_intel do
-      url "https://github.com/WispAgents/ingrain/releases/download/v0.4.0/ingrain-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "cf64de84944084f7f9515d3f7438c099678fb06142f18a57b72463d01e2dfeb5"
+      url "https://github.com/WispAgents/ingrain/releases/download/v0.5.0/ingrain-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "6ec8abc85a196e233d5ac871bbd22249eca92d9c62e294b30d082a395d5569c1"
     end
   end
 
